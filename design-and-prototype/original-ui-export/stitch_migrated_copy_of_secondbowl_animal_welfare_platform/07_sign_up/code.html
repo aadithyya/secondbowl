@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07 — Sign Up · SecondBowl</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#493329',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#38261E',
+        'secondary': '#FFF7ED',
+        'on-secondary': '#493329',
+        'accent': '#F94D00',
+        'on-accent': '#242424',
+        'accent-hover': '#DC4400',
+        'background': '#FFFFFF',
+        'on-background': '#493329',
+        'surface': '#FFF7ED',
+        'on-surface': '#493329',
+        'surface-container': '#F7EFE5',
+        'on-surface-variant': '#493329',
+        'surface-elevated': '#FFFFFF',
+        'text-primary': '#493329',
+        'text-secondary': '#78665B',
+        'text-muted': '#78665B',
+        'border': '#EAE0D5',
+        'border-subtle': '#EAE0D5',
+        'success': '#39845B',
+        'on-success': '#FFFFFF',
+        'warning': '#D99A27',
+        'on-warning': '#493329',
+        'error': '#B93832',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'brand': ['"Montserrat"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-background px-md py-lg flex flex-col justify-between gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Brand Header -->
+    <header class="pt-sm flex flex-col items-center text-center gap-sm">
+      <div class="w-14 h-14 rounded-xl overflow-hidden bg-accent flex items-center justify-center shadow-sm" aria-hidden="true">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDA2ej3gDGTwcAJGiTI2EmJo3ETjrOQdporlm9FjqSsKykUN88fyESWxJXuNwptMPVgzEafbGLuaootMjuQi_NziAyhXMTzf9FdYeUzivRgLqh1rnkQfLJVlGgVkBszjcVCE5XfA4jA_3AKWm-J6hhVemho_ZJPo7tlh_iWKyrSvMH4N-NptfcEzgvsroYZPPhe1H7OYcPJ55He0d6Z2QOOlgbT8bkwIQdDF_7fsKDMjTJ7MQ" alt class="w-full h-full object-cover scale-[1.35]">
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <span class="font-brand font-bold text-headline-md tracking-tight"><span class="text-primary">Second</span><span class="text-accent">Bowl</span></span>
+        <p class="font-body text-body-sm text-text-secondary">A fuller bowl. A kinder world.</p>
+      </div>
+    </header>
+
+    <!-- Sign Up Card -->
+    <main class="flex-1 flex flex-col justify-center">
+      <section aria-labelledby="signup-heading" class="bg-surface rounded-xl border border-border p-lg flex flex-col gap-md shadow-sm">
+        <div class="flex flex-col gap-xs">
+          <h1 id="signup-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">
+            Join SecondBowl
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+            Create your supporter account to help shelters across Kerala.
+          </p>
+        </div>
+
+        <form id="signup-form" onsubmit="handleSignup(event)" class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="signup-name" class="font-label text-label-sm text-primary">Full name</label>
+            <input id="signup-name" type="text" required autocomplete="name" placeholder="Ananya Nair" class="w-full min-h-12 px-md rounded-md bg-surface-elevated border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="signup-phone" class="font-label text-label-sm text-primary">Mobile number</label>
+            <div class="flex items-center gap-xs">
+              <span class="min-h-12 px-md rounded-md bg-surface-container border border-border font-label text-label-lg text-primary flex items-center tabular-nums">+91</span>
+              <input id="signup-phone" type="tel" inputmode="numeric" required placeholder="98470 12345" class="flex-1 min-h-12 px-md rounded-md bg-surface-elevated border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20 tabular-nums">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="signup-email" class="font-label text-label-sm text-primary">Email address</label>
+            <input id="signup-email" type="email" required autocomplete="email" placeholder="ananya@example.org" class="w-full min-h-12 px-md rounded-md bg-surface-elevated border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="signup-district" class="font-label text-label-sm text-primary">District in Kerala</label>
+            <select id="signup-district" class="w-full min-h-12 px-md rounded-md bg-surface-elevated border border-border text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option value="ernakulam">Ernakulam</option>
+              <option value="kottayam">Kottayam</option>
+              <option value="thrissur">Thrissur</option>
+              <option value="thiruvananthapuram">Thiruvananthapuram</option>
+              <option value="kozhikode">Kozhikode</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="signup-password" class="font-label text-label-sm text-primary">Password</label>
+            <div class="relative flex items-center">
+              <input id="signup-password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters" class="w-full min-h-12 pl-md pr-12 rounded-md bg-surface-elevated border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <button type="button" onclick="togglePassword(&#39;signup-password&#39;, this)" aria-label="Show password" class="absolute right-2 w-10 h-10 rounded-sm text-primary flex items-center justify-center hover:bg-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary CTA -->
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm min-h-12 px-lg py-sm rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Create account</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-sm">
+          <span class="flex-1 h-px bg-border" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-text-secondary">or</span>
+          <span class="flex-1 h-px bg-border" aria-hidden="true"></span>
+        </div>
+
+        <a href="../01-supporter-home/SupporterHome.html" class="w-full inline-flex items-center justify-center gap-sm min-h-12 px-md py-sm rounded-md bg-surface-elevated text-primary border border-border font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_circle</span>
+          <span>Sign up with Google</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Footer Link -->
+    <footer class="pb-sm flex flex-col items-center gap-xs text-center">
+      <p class="font-body text-body-sm text-on-surface">
+        Already have an account?
+        <a href="../06-login/Login.html" class="font-label text-label-lg text-primary underline underline-offset-4 hover:text-primary-hover">
+          Sign in
+        </a>
+      </p>
+      <a href="../09-partner-signup/PartnerSignUp.html" class="font-label text-label-sm text-primary underline underline-offset-4 hover:text-primary-hover">
+        Shelter or Kitchen? Register as a partner
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    function togglePassword(inputId, btn) {
+      var input = document.getElementById(inputId);
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+        btn.setAttribute('aria-label', 'Hide password');
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+        btn.setAttribute('aria-label', 'Show password');
+      }
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      window.location.href = '../01-supporter-home/SupporterHome.html';
+    }
+  </script>
+
+
+</body></html>

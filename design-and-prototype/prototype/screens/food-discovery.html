@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04 — Food Discovery · SecondBowl</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#493329',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#38261E',
+        'secondary': '#FFF7ED',
+        'on-secondary': '#493329',
+        'accent': '#F94D00',
+        'on-accent': '#242424',
+        'accent-hover': '#DC4400',
+        'background': '#FFFFFF',
+        'on-background': '#493329',
+        'surface': '#FFF7ED',
+        'on-surface': '#493329',
+        'surface-container': '#F7EFE5',
+        'on-surface-variant': '#493329',
+        'surface-elevated': '#FFFFFF',
+        'text-primary': '#493329',
+        'text-secondary': '#78665B',
+        'text-muted': '#78665B',
+        'border': '#EAE0D5',
+        'border-subtle': '#EAE0D5',
+        'success': '#39845B',
+        'on-success': '#FFFFFF',
+        'warning': '#D99A27',
+        'on-warning': '#493329',
+        'error': '#B93832',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'brand': ['"Montserrat"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-background flex flex-col pb-[156px] relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Top App Header -->
+    <header class="sticky top-0 z-30 bg-background border-b border-border-subtle px-md py-sm flex items-center justify-between gap-sm">
+      <a href="supporter-home.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <span class="w-9 h-9 rounded-md overflow-hidden bg-accent flex items-center justify-center shrink-0" aria-hidden="true">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDA2ej3gDGTwcAJGiTI2EmJo3ETjrOQdporlm9FjqSsKykUN88fyESWxJXuNwptMPVgzEafbGLuaootMjuQi_NziAyhXMTzf9FdYeUzivRgLqh1rnkQfLJVlGgVkBszjcVCE5XfA4jA_3AKWm-J6hhVemho_ZJPo7tlh_iWKyrSvMH4N-NptfcEzgvsroYZPPhe1H7OYcPJ55He0d6Z2QOOlgbT8bkwIQdDF_7fsKDMjTJ7MQ" alt class="w-full h-full object-cover scale-[1.35]">
+        </span>
+        <span class="font-brand font-bold text-headline-md tracking-tight"><span class="text-primary">Second</span><span class="text-accent">Bowl</span></span>
+      </a>
+
+      <div class="flex items-center gap-xs">
+        <a href="#cart-bar" aria-label="Bowl cart" class="relative inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface text-primary border border-border-subtle hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span id="header-cart-count" class="absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-accent text-on-accent font-label text-label-sm flex items-center justify-center tabular-nums">1</span>
+        </a>
+        <a href="order-tracking-impact.html" aria-label="Order notifications" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface text-primary border border-border-subtle hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-md pt-md flex flex-col gap-md">
+
+      <!-- Persistent Selected Shelter Context -->
+      <div class="bg-surface-container rounded-lg border border-border px-md py-sm flex items-center justify-between gap-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-on-surface-variant">Selected shelter</p>
+          <p class="font-title text-title-md text-primary truncate">Karuna Paws Sanctuary · Ernakulam</p>
+        </div>
+        <a href="shelter-discovery.html" class="font-label text-label-sm text-primary underline underline-offset-4 shrink-0">
+          Change
+        </a>
+      </div>
+
+      <!-- Page Heading -->
+      <section aria-labelledby="food-heading" class="flex flex-col gap-xs">
+        <h1 id="food-heading" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-primary">
+          Choose their food.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Browse food available for your selected shelter.
+        </p>
+      </section>
+
+      <!-- Filters -->
+      <section aria-label="Filter food options" class="flex items-center gap-sm overflow-x-auto pb-xs">
+        <button type="button" data-cat="all" onclick="filterFood(&#39;all&#39;, this)" class="food-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-sm">
+          All
+        </button>
+        <button type="button" data-cat="available" onclick="filterFood(&#39;available&#39;, this)" class="food-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-surface text-primary border border-border font-label text-label-sm hover:bg-surface-container">
+          Available
+        </button>
+        <button type="button" data-cat="fresh" onclick="filterFood(&#39;fresh&#39;, this)" class="food-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-surface text-primary border border-border font-label text-label-sm hover:bg-surface-container">
+          Fresh cooked
+        </button>
+        <button type="button" data-cat="kibble" onclick="filterFood(&#39;kibble&#39;, this)" class="food-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-surface text-primary border border-border font-label text-label-sm hover:bg-surface-container">
+          Dry kibble
+        </button>
+        <button type="button" data-cat="gentle" onclick="filterFood(&#39;gentle&#39;, this)" class="food-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-surface text-primary border border-border font-label text-label-sm hover:bg-surface-container">
+          Puppy &amp; senior
+        </button>
+      </section>
+
+      <!-- Confirmation Banner -->
+      <div id="added-toast" role="status" class="hidden bg-success text-on-success rounded-md px-md py-sm flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+        <span id="added-toast-text" class="font-label text-label-sm">Added to bowl for Karuna Paws Sanctuary</span>
+      </div>
+
+      <!-- Food Cards (Only eligible, reviewed, orderable items) -->
+      <section aria-label="Eligible food items" class="grid grid-cols-1 gap-md">
+
+        <!-- Food Card 1 -->
+        <article data-food-card data-category="fresh available" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-border overflow-hidden shadow-sm flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4YDEghZduhasvQ7zDcge9kFuoVJFA2MeshgIbKnpAECMiiKa1HCj9xPStD5xvSBdl4rITeoB7LmIgTDU6XelgWpluQFJwg4deJcd6wEFepVICRgPz7Swh8a6q6n-dwjxchSkpy8EBYWbdq95UnpSkLeStbExPPuzcL7drhtxOXtzTjOm1D7QhsJzFgnL_BGJh2puNepeSlrdCDW_PPULGG9reecLSNMHG_TgtuoUTIihjXbcwIKIodz9LmccJyYg" alt="Fresh Rice &amp; Chicken Bowl Pack from Malabar Fresh Bowls" class="w-full h-40 object-cover">
+          <div class="p-md flex flex-col gap-sm">
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <h2 class="font-title text-title-lg text-primary">Fresh Rice &amp; Chicken Bowl Pack</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Provider: Malabar Fresh Bowls</p>
+              </div>
+              <span class="font-headline text-headline-md text-primary tabular-nums shrink-0">₹480</span>
+            </header>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-success text-on-success font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span>Available</span>
+              </span>
+              <span class="font-label text-label-sm text-on-surface-variant">12 meal packs · ~12 servings</span>
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface">
+              Eligible for Karuna Paws Sanctuary · Low-sodium cooked meal
+            </p>
+
+            <footer class="pt-xs">
+              <button type="button" onclick="addToBowl(&#39;Fresh Rice &amp; Chicken Bowl Pack&#39;, 480)" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span>Add to bowl</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Food Card 2 -->
+        <article data-food-card data-category="kibble available" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-border overflow-hidden shadow-sm flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3VP_JFUSVJwZnUTTKvIORrlypiPJXAGC42y1hMCdJYQiUX7_sF5Ew-XwLoEXUE2pu-DzT4CURZNl0KNLRt7K6eF3C8rhsqFB5rkaIFENWXL9UavVUgWou-M6AxXy7cOKwY-TZj83IDYNfil6gyqfaryyORvBHMzNo_rr9bJxdIHBZx4tlHQ0s52uBd0MVXVI1Id8Z2nG9d86YdAMhVtdwOgR1yXBXkP8CGcG0giBHY4gEEY8CkXIjJnOx" alt="Wholesome Adult Dry Kibble 10 kg bag" class="w-full h-40 object-cover">
+          <div class="p-md flex flex-col gap-sm">
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <h2 class="font-title text-title-lg text-primary">Wholesome Adult Dry Kibble</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Provider: Cochin Pet Kitchen</p>
+              </div>
+              <span class="font-headline text-headline-md text-primary tabular-nums shrink-0">₹1,200</span>
+            </header>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-success text-on-success font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span>Available</span>
+              </span>
+              <span class="font-label text-label-sm text-on-surface-variant">10 kg bag · ~25 meals</span>
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface">
+              Eligible for Karuna Paws Sanctuary · Balanced daily dry ration
+            </p>
+
+            <footer class="pt-xs">
+              <button type="button" onclick="addToBowl(&#39;Wholesome Adult Dry Kibble&#39;, 1200)" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span>Add to bowl</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Food Card 3 -->
+        <article data-food-card data-category="gentle fresh available" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-border overflow-hidden shadow-sm flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7wHVJPv-2B1mbLGOEE3zuB6YJTsNxuoMUfpzrlD9Bd5w75Zl3f8qFm8bwNivQpE5MgAPgUKVoa_wo56DAUtNQh9vQjZUo_EZSWSrKte2WaFVyYTBCZ0psvbbAqtqTquV9PTOfYKUGrOrDD7lsvn7cQoAlrwXplQQFdQTN2w_ue0SlfzByHDOxUvoy8dHBbjxqjsITTUegS01RhEMA1e8ZJBxunoYCSza9RG7ML1aARGl34KJgF-pbCvbBpA" alt="Gentle Puppy &amp; Senior Mash meal tubs" class="w-full h-40 object-cover">
+          <div class="p-md flex flex-col gap-sm">
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <h2 class="font-title text-title-lg text-primary">Gentle Puppy &amp; Senior Mash</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Provider: Malabar Fresh Bowls</p>
+              </div>
+              <span class="font-headline text-headline-md text-primary tabular-nums shrink-0">₹620</span>
+            </header>
+
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-success text-on-success font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span>Available</span>
+              </span>
+              <span class="font-label text-label-sm text-on-surface-variant">8 soft meal tubs · ~8 servings</span>
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface">
+              Eligible for Karuna Paws Sanctuary · Easy-to-digest soft blend
+            </p>
+
+            <footer class="pt-xs">
+              <button type="button" onclick="addToBowl(&#39;Gentle Puppy &amp; Senior Mash&#39;, 620)" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span>Add to bowl</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Sticky Checkout Bar above Bottom Navigation -->
+    <div id="cart-bar" class="fixed bottom-[60px] left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface border-t border-border px-md py-sm flex items-center justify-between gap-md shadow-sm">
+      <div>
+        <p id="cart-summary-label" class="font-label text-label-sm text-on-surface-variant tabular-nums">1 item · Karuna Paws</p>
+        <p id="cart-total-amount" class="font-headline text-title-lg text-primary tabular-nums">₹480</p>
+      </div>
+      <a href="#" onclick="event.preventDefault(); document.getElementById('added-toast-text').textContent='Demo only: checkout and payment are not connected. No order was placed.'; document.getElementById('added-toast').classList.remove('hidden');" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change">
+        <span>Checkout</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container text-primary border-t border-border">
+      <ul class="grid grid-cols-5 items-stretch">
+        <li>
+          <a href="supporter-home.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="shelter-discovery.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span class="font-label text-label-sm">Discover</span>
+          </a>
+        </li>
+        <li>
+          <a href="food-discovery.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary relative">
+            <span class="w-6 h-1 rounded-full bg-accent mb-0.5" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant</span>
+            <span class="font-label text-label-sm">Food</span>
+          </a>
+        </li>
+        <li>
+          <a href="order-tracking-impact.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+            <span class="font-label text-label-sm">Impact</span>
+          </a>
+        </li>
+        <li>
+          <a href="supporter-home.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    var cartCount = 1;
+    var cartTotal = 480;
+
+    function filterFood(cat, btn) {
+      document.querySelectorAll('.food-chip').forEach(function (chip) {
+        chip.className = 'food-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-surface text-primary border border-border font-label text-label-sm hover:bg-surface-container';
+      });
+      btn.className = 'food-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-sm';
+
+      document.querySelectorAll('[data-food-card]').forEach(function (card) {
+        var cats = card.getAttribute('data-category');
+        if (cat === 'all' || cats.indexOf(cat) !== -1) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function addToBowl(name, price) {
+      cartCount += 1;
+      cartTotal += price;
+      document.getElementById('header-cart-count').textContent = String(cartCount);
+      document.getElementById('cart-summary-label').textContent = cartCount + ' items · Karuna Paws';
+      document.getElementById('cart-total-amount').textContent = '₹' + cartTotal.toLocaleString('en-IN');
+
+      var toast = document.getElementById('added-toast');
+      document.getElementById('added-toast-text').textContent = 'Added "' + name + '" for Karuna Paws Sanctuary';
+      toast.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

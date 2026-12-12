@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 — Order Tracking &amp; Impact · SecondBowl</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#493329',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#38261E',
+        'secondary': '#FFF7ED',
+        'on-secondary': '#493329',
+        'accent': '#F94D00',
+        'on-accent': '#242424',
+        'accent-hover': '#DC4400',
+        'background': '#FFFFFF',
+        'on-background': '#493329',
+        'surface': '#FFF7ED',
+        'on-surface': '#493329',
+        'surface-container': '#F7EFE5',
+        'on-surface-variant': '#493329',
+        'surface-elevated': '#FFFFFF',
+        'text-primary': '#493329',
+        'text-secondary': '#78665B',
+        'text-muted': '#78665B',
+        'border': '#EAE0D5',
+        'border-subtle': '#EAE0D5',
+        'success': '#39845B',
+        'on-success': '#FFFFFF',
+        'warning': '#D99A27',
+        'on-warning': '#493329',
+        'error': '#B93832',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'brand': ['"Montserrat"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-background flex flex-col pb-[84px] relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Top App Header -->
+    <header class="sticky top-0 z-30 bg-background border-b border-border-subtle px-md py-sm flex items-center justify-between gap-sm">
+      <a href="supporter-home.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <span class="w-9 h-9 rounded-md overflow-hidden bg-accent flex items-center justify-center shrink-0" aria-hidden="true">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDA2ej3gDGTwcAJGiTI2EmJo3ETjrOQdporlm9FjqSsKykUN88fyESWxJXuNwptMPVgzEafbGLuaootMjuQi_NziAyhXMTzf9FdYeUzivRgLqh1rnkQfLJVlGgVkBszjcVCE5XfA4jA_3AKWm-J6hhVemho_ZJPo7tlh_iWKyrSvMH4N-NptfcEzgvsroYZPPhe1H7OYcPJ55He0d6Z2QOOlgbT8bkwIQdDF_7fsKDMjTJ7MQ" alt class="w-full h-full object-cover scale-[1.35]">
+        </span>
+        <span class="font-brand font-bold text-headline-md tracking-tight"><span class="text-primary">Second</span><span class="text-accent">Bowl</span></span>
+      </a>
+
+      <div class="flex items-center gap-xs">
+        <a href="order-tracking-impact.html" aria-label="Order notifications" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface text-primary border border-border-subtle hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </a>
+        <a href="supporter-home.html" aria-label="Supporter profile" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface text-primary border border-border-subtle hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-md pt-md flex flex-col gap-lg">
+
+      <!-- Page Heading -->
+      <section aria-labelledby="tracking-heading" class="flex flex-col gap-xs">
+        <h1 id="tracking-heading" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-primary text-balance">
+          Your support is on its way.
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant">
+          Track kitchen fulfilment and verified shelter receipt in real time.
+        </p>
+      </section>
+
+      <!-- Order Summary Card -->
+      <section aria-labelledby="order-summary-heading" class="bg-surface rounded-lg border border-border p-md flex flex-col gap-sm shadow-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="order-summary-heading" class="font-headline text-title-lg text-primary">Order summary</h2>
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums">#SB-2026-4189</span>
+        </div>
+
+        <dl class="divide-y divide-border-subtle text-body-sm">
+          <div class="py-xs flex justify-between gap-md">
+            <dt class="text-on-surface-variant">Shelter</dt>
+            <dd class="font-semibold text-primary text-right">Karuna Paws Sanctuary</dd>
+          </div>
+          <div class="py-xs flex justify-between gap-md">
+            <dt class="text-on-surface-variant">Food purchased</dt>
+            <dd class="text-on-surface text-right">Fresh Rice &amp; Chicken Pack × 2</dd>
+          </div>
+          <div class="py-xs flex justify-between gap-md">
+            <dt class="text-on-surface-variant">Provider</dt>
+            <dd class="text-on-surface text-right">Malabar Fresh Bowls</dd>
+          </div>
+          <div class="py-xs flex justify-between gap-md">
+            <dt class="text-on-surface-variant">Total amount</dt>
+            <dd class="font-headline text-title-md text-primary tabular-nums text-right">₹960</dd>
+          </div>
+        </dl>
+
+        <div class="pt-xs flex items-center justify-between gap-sm">
+          <span class="font-label text-label-sm text-on-surface-variant">Current status</span>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-warning text-on-warning font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+            <span>Awaiting shelter receipt</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Receipt Confirmation Notice (Distinguishes delivery vs shelter confirmation) -->
+      <section aria-label="Receipt confirmation status" class="bg-surface-container rounded-lg border border-border p-md flex items-start gap-sm">
+        <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-title text-title-md text-primary">Delivery vs. shelter confirmation</h2>
+          <p class="font-body text-body-sm text-on-surface text-pretty">
+            Kitchen delivery was logged at 12:40 PM. Karuna Paws Sanctuary has not yet confirmed receipt—SecondBowl never marks an order received until the shelter confirms it.
+          </p>
+        </div>
+      </section>
+
+      <!-- Order Timeline (7 stages) -->
+      <section aria-labelledby="timeline-heading" class="bg-surface rounded-lg border border-border-subtle p-md flex flex-col gap-md">
+        <h2 id="timeline-heading" class="font-headline text-title-lg text-primary">Order timeline</h2>
+
+        <ol class="flex flex-col gap-md">
+          <!-- 1. Placed (Completed - Forest Green) -->
+          <li class="flex items-start gap-md">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </span>
+            <div class="flex-1 flex items-baseline justify-between gap-sm">
+              <span class="font-title text-title-md text-primary">Placed</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">11 Dec, 9:15 AM</span>
+            </div>
+          </li>
+
+          <!-- 2. Paid (Completed - Forest Green) -->
+          <li class="flex items-start gap-md">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </span>
+            <div class="flex-1 flex items-baseline justify-between gap-sm">
+              <span class="font-title text-title-md text-primary">Paid</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">11 Dec, 9:16 AM</span>
+            </div>
+          </li>
+
+          <!-- 3. Accepted by kitchen (Completed - Forest Green) -->
+          <li class="flex items-start gap-md">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </span>
+            <div class="flex-1 flex items-baseline justify-between gap-sm">
+              <span class="font-title text-title-md text-primary">Accepted by kitchen</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">11 Dec, 9:24 AM</span>
+            </div>
+          </li>
+
+          <!-- 4. Prepared (Completed - Forest Green) -->
+          <li class="flex items-start gap-md">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </span>
+            <div class="flex-1 flex items-baseline justify-between gap-sm">
+              <span class="font-title text-title-md text-primary">Prepared</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">11 Dec, 11:05 AM</span>
+            </div>
+          </li>
+
+          <!-- 5. Delivered to shelter (Completed - Forest Green) -->
+          <li class="flex items-start gap-md">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">local_shipping</span>
+            </span>
+            <div class="flex-1 flex items-baseline justify-between gap-sm">
+              <span class="font-title text-title-md text-primary">Delivered to shelter</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">11 Dec, 12:40 PM</span>
+            </div>
+          </li>
+
+          <!-- 6. Received by shelter (Attention - Amber) -->
+          <li class="flex items-start gap-md">
+            <span class="w-7 h-7 rounded-full bg-warning text-on-warning flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">schedule</span>
+            </span>
+            <div class="flex-1">
+              <div class="flex items-baseline justify-between gap-sm">
+                <span class="font-title text-title-md text-on-surface">Received by shelter</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Pending</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Awaiting shelter staff confirmation</p>
+            </div>
+          </li>
+
+          <!-- 7. Feeding report submitted (Upcoming - Muted Sage) -->
+          <li class="flex items-start gap-md">
+            <span class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+            </span>
+            <div class="flex-1 flex items-baseline justify-between gap-sm">
+              <span class="font-title text-title-md text-on-surface-variant">Feeding report submitted</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Upcoming</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Confirmed Impact Section -->
+      <section aria-labelledby="impact-heading" class="flex flex-col gap-sm">
+        <h2 id="impact-heading" class="font-headline text-headline-md text-primary">Confirmed impact history</h2>
+
+        <article class="bg-surface rounded-lg border border-border overflow-hidden shadow-sm flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAU-GgOqlw2dRU7XHR9wNB5Ua9fHiNsWhC9rQYsS4Cu4KPoj5efxbKjlIyNe6Siv6Z6UtQUXS5mtUdOqMntwssdq5Sa7ihetT_shSM8rI8TaO89tOGqJqJ3_XT48BvzNGfp8pyIvwAHaTRD_N_U7dkmRC1d31BulK3XpveQtxgaKFJ4VYPwrGINqKnMl6tsKqi9GgnKE5jGRR7mUOKQ95GDT_tbiDlczOG--GTbilfKu5KNN1TntE9HSEa-agQ" alt="Rescued dogs eating from clean bowls at Karuna Paws Sanctuary" class="w-full h-40 object-cover">
+          <div class="p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-title text-title-md text-primary">Karuna Paws Sanctuary</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-success text-on-success font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span>Confirmed</span>
+              </span>
+            </div>
+
+            <dl class="text-body-sm space-y-1">
+              <div class="flex justify-between gap-sm">
+                <dt class="text-on-surface-variant">Food delivered</dt>
+                <dd class="font-semibold text-on-surface">Wholesome Adult Dry Kibble (10 kg)</dd>
+              </div>
+              <div class="flex justify-between gap-sm">
+                <dt class="text-on-surface-variant">Receipt confirmation</dt>
+                <dd class="text-on-surface tabular-nums">Confirmed by shelter · 8 Dec</dd>
+              </div>
+            </dl>
+
+            <blockquote class="bg-surface-container rounded-md p-sm font-body text-body-sm text-on-surface text-pretty">
+              “All 42 dogs enjoyed their evening meal. Thank you for keeping their bowls full.”
+            </blockquote>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container text-primary border-t border-border">
+      <ul class="grid grid-cols-5 items-stretch">
+        <li>
+          <a href="supporter-home.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="shelter-discovery.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span class="font-label text-label-sm">Discover</span>
+          </a>
+        </li>
+        <li>
+          <a href="food-discovery.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+            <span class="font-label text-label-sm">Food</span>
+          </a>
+        </li>
+        <li>
+          <a href="order-tracking-impact.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary relative">
+            <span class="w-6 h-1 rounded-full bg-accent mb-0.5" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volunteer_activism</span>
+            <span class="font-label text-label-sm">Impact</span>
+          </a>
+        </li>
+        <li>
+          <a href="supporter-home.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>

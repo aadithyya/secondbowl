@@ -1,0 +1,16 @@
+python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+*.sqlite3
+db.sqlite3
+private_media/
+public_media/
+node_modules/
+.next/
+web_public_tmp/
+# Sensitive database/media backup artifacts; never commit snapshots.
+backups/
+api/backups/
+*.dump

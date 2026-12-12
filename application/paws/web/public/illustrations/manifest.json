@@ -1,0 +1,686 @@
+[
+ {
+  "id": "blue-dog--front",
+  "character": "blue-dog",
+  "animal": "dog",
+  "pose": "front",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/blue-dog/front.webp",
+  "size": [
+   142,
+   310
+  ]
+ },
+ {
+  "id": "white-dog--front",
+  "character": "white-dog",
+  "animal": "dog",
+  "pose": "front",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/white-dog/front.webp",
+  "size": [
+   130,
+   230
+  ]
+ },
+ {
+  "id": "black-dog--front",
+  "character": "black-dog",
+  "animal": "dog",
+  "pose": "front",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/black-dog/front.webp",
+  "size": [
+   161,
+   217
+  ]
+ },
+ {
+  "id": "orange-dog--sit-look-up",
+  "character": "orange-dog",
+  "animal": "dog",
+  "pose": "sit-look-up",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/orange-dog/sit-look-up.webp",
+  "size": [
+   157,
+   205
+  ]
+ },
+ {
+  "id": "yellow-dog--front",
+  "character": "yellow-dog",
+  "animal": "dog",
+  "pose": "front",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/yellow-dog/front.webp",
+  "size": [
+   118,
+   193
+  ]
+ },
+ {
+  "id": "black-dog--back",
+  "character": "black-dog",
+  "animal": "dog",
+  "pose": "back",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/black-dog/back.webp",
+  "size": [
+   120,
+   188
+  ]
+ },
+ {
+  "id": "white-dog--back",
+  "character": "white-dog",
+  "animal": "dog",
+  "pose": "back",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/white-dog/back.webp",
+  "size": [
+   113,
+   210
+  ]
+ },
+ {
+  "id": "blue-dog--look-up",
+  "character": "blue-dog",
+  "animal": "dog",
+  "pose": "look-up",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/blue-dog/look-up.webp",
+  "size": [
+   153,
+   233
+  ]
+ },
+ {
+  "id": "white-dog--paw-raise",
+  "character": "white-dog",
+  "animal": "dog",
+  "pose": "paw-raise",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/white-dog/paw-raise.webp",
+  "size": [
+   159,
+   223
+  ]
+ },
+ {
+  "id": "black-dog--panting",
+  "character": "black-dog",
+  "animal": "dog",
+  "pose": "panting",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/black-dog/panting.webp",
+  "size": [
+   158,
+   223
+  ]
+ },
+ {
+  "id": "orange-dog--play-bow",
+  "character": "orange-dog",
+  "animal": "dog",
+  "pose": "play-bow",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/orange-dog/play-bow.webp",
+  "size": [
+   231,
+   210
+  ]
+ },
+ {
+  "id": "black-dog--sleep",
+  "character": "black-dog",
+  "animal": "dog",
+  "pose": "sleep",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/black-dog/sleep.webp",
+  "size": [
+   236,
+   123
+  ]
+ },
+ {
+  "id": "orange-dog--sit-look-up-large",
+  "character": "orange-dog",
+  "animal": "dog",
+  "pose": "sit-look-up-large",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/orange-dog/sit-look-up-large.webp",
+  "size": [
+   195,
+   241
+  ]
+ },
+ {
+  "id": "blue-dog--front-large",
+  "character": "blue-dog",
+  "animal": "dog",
+  "pose": "front-large",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/blue-dog/front-large.webp",
+  "size": [
+   163,
+   243
+  ]
+ },
+ {
+  "id": "white-dog--front-large",
+  "character": "white-dog",
+  "animal": "dog",
+  "pose": "front-large",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/white-dog/front-large.webp",
+  "size": [
+   183,
+   258
+  ]
+ },
+ {
+  "id": "black-dog--happy-large",
+  "character": "black-dog",
+  "animal": "dog",
+  "pose": "happy-large",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/black-dog/happy-large.webp",
+  "size": [
+   233,
+   243
+  ]
+ },
+ {
+  "id": "yellow-dog--happy-large",
+  "character": "yellow-dog",
+  "animal": "dog",
+  "pose": "happy-large",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/yellow-dog/happy-large.webp",
+  "size": [
+   163,
+   234
+  ]
+ },
+ {
+  "id": "orange-dog--front",
+  "character": "orange-dog",
+  "animal": "dog",
+  "pose": "front",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/orange-dog/front.webp",
+  "size": [
+   153,
+   272
+  ]
+ },
+ {
+  "id": "orange-dog--back",
+  "character": "orange-dog",
+  "animal": "dog",
+  "pose": "back",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/orange-dog/back.webp",
+  "size": [
+   144,
+   256
+  ]
+ },
+ {
+  "id": "white-dog--front-s6",
+  "character": "white-dog",
+  "animal": "dog",
+  "pose": "front",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/white-dog/front-s6.webp",
+  "size": [
+   123,
+   231
+  ]
+ },
+ {
+  "id": "white-dog--back-s6",
+  "character": "white-dog",
+  "animal": "dog",
+  "pose": "back",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/white-dog/back-s6.webp",
+  "size": [
+   120,
+   231
+  ]
+ },
+ {
+  "id": "orange-dog--run",
+  "character": "orange-dog",
+  "animal": "dog",
+  "pose": "run",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/orange-dog/run.webp",
+  "size": [
+   300,
+   207
+  ]
+ },
+ {
+  "id": "orange-dog--sit-look-up-s6",
+  "character": "orange-dog",
+  "animal": "dog",
+  "pose": "sit-look-up",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/orange-dog/sit-look-up-s6.webp",
+  "size": [
+   153,
+   201
+  ]
+ },
+ {
+  "id": "yellow-dog--paw-raise",
+  "character": "yellow-dog",
+  "animal": "dog",
+  "pose": "paw-raise",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/yellow-dog/paw-raise.webp",
+  "size": [
+   159,
+   174
+  ]
+ },
+ {
+  "id": "blue-dog--look-up-s6",
+  "character": "blue-dog",
+  "animal": "dog",
+  "pose": "look-up",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/blue-dog/look-up-s6.webp",
+  "size": [
+   162,
+   219
+  ]
+ },
+ {
+  "id": "white-dog--paw-raise-s6",
+  "character": "white-dog",
+  "animal": "dog",
+  "pose": "paw-raise",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/white-dog/paw-raise-s6.webp",
+  "size": [
+   219,
+   224
+  ]
+ },
+ {
+  "id": "black-dog--run",
+  "character": "black-dog",
+  "animal": "dog",
+  "pose": "run",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/black-dog/run.webp",
+  "size": [
+   289,
+   204
+  ]
+ },
+ {
+  "id": "orange-dog--sleep",
+  "character": "orange-dog",
+  "animal": "dog",
+  "pose": "sleep",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/orange-dog/sleep.webp",
+  "size": [
+   302,
+   99
+  ]
+ },
+ {
+  "id": "blue-dog--sleep",
+  "character": "blue-dog",
+  "animal": "dog",
+  "pose": "sleep",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/blue-dog/sleep.webp",
+  "size": [
+   319,
+   120
+  ]
+ },
+ {
+  "id": "white-dog--sleep",
+  "character": "white-dog",
+  "animal": "dog",
+  "pose": "sleep",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/white-dog/sleep.webp",
+  "size": [
+   269,
+   99
+  ]
+ },
+ {
+  "id": "black-dog--sleep-s6",
+  "character": "black-dog",
+  "animal": "dog",
+  "pose": "sleep",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/black-dog/sleep-s6.webp",
+  "size": [
+   245,
+   125
+  ]
+ },
+ {
+  "id": "orange-dog--head",
+  "character": "orange-dog",
+  "animal": "dog",
+  "pose": "head",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/orange-dog/head.webp",
+  "size": [
+   144,
+   99
+  ]
+ },
+ {
+  "id": "yellow-dog--head",
+  "character": "yellow-dog",
+  "animal": "dog",
+  "pose": "head",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/yellow-dog/head.webp",
+  "size": [
+   137,
+   95
+  ]
+ },
+ {
+  "id": "blue-dog--head",
+  "character": "blue-dog",
+  "animal": "dog",
+  "pose": "head",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/blue-dog/head.webp",
+  "size": [
+   137,
+   101
+  ]
+ },
+ {
+  "id": "white-dog--head",
+  "character": "white-dog",
+  "animal": "dog",
+  "pose": "head",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/white-dog/head.webp",
+  "size": [
+   124,
+   99
+  ]
+ },
+ {
+  "id": "black-dog--head",
+  "character": "black-dog",
+  "animal": "dog",
+  "pose": "head",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/black-dog/head.webp",
+  "size": [
+   136,
+   91
+  ]
+ },
+ {
+  "id": "orange-dog--back-s5",
+  "character": "orange-dog",
+  "animal": "dog",
+  "pose": "back",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/orange-dog/back-s5.webp",
+  "size": [
+   141,
+   227
+  ]
+ },
+ {
+  "id": "yellow-dog--back",
+  "character": "yellow-dog",
+  "animal": "dog",
+  "pose": "back",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/yellow-dog/back.webp",
+  "size": [
+   99,
+   180
+  ]
+ },
+ {
+  "id": "blue-dog--back",
+  "character": "blue-dog",
+  "animal": "dog",
+  "pose": "back",
+  "source": "Cute_Flat_Dog_Character_Sheet-5.png",
+  "file": "characters/blue-dog/back.webp",
+  "size": [
+   121,
+   228
+  ]
+ },
+ {
+  "id": "yellow-dog--front-s6",
+  "character": "yellow-dog",
+  "animal": "dog",
+  "pose": "front",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/yellow-dog/front-s6.webp",
+  "size": [
+   105,
+   195
+  ]
+ },
+ {
+  "id": "yellow-dog--back-s6",
+  "character": "yellow-dog",
+  "animal": "dog",
+  "pose": "back",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/yellow-dog/back-s6.webp",
+  "size": [
+   95,
+   192
+  ]
+ },
+ {
+  "id": "blue-dog--front-s6",
+  "character": "blue-dog",
+  "animal": "dog",
+  "pose": "front",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/blue-dog/front-s6.webp",
+  "size": [
+   141,
+   287
+  ]
+ },
+ {
+  "id": "blue-dog--back-s6",
+  "character": "blue-dog",
+  "animal": "dog",
+  "pose": "back",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/blue-dog/back-s6.webp",
+  "size": [
+   123,
+   278
+  ]
+ },
+ {
+  "id": "black-dog--front-s6",
+  "character": "black-dog",
+  "animal": "dog",
+  "pose": "front",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/black-dog/front-s6.webp",
+  "size": [
+   134,
+   233
+  ]
+ },
+ {
+  "id": "black-dog--back-s6",
+  "character": "black-dog",
+  "animal": "dog",
+  "pose": "back",
+  "source": "Modular_Cartoon_Dog_Character_Sheet-6.png",
+  "file": "characters/black-dog/back-s6.webp",
+  "size": [
+   130,
+   229
+  ]
+ },
+ {
+  "id": "crow--front",
+  "character": "crow",
+  "animal": "crow",
+  "pose": "front",
+  "source": "Playful_Animal_Turnaround_Collection-1.png",
+  "file": "characters/crow/front.webp",
+  "size": [
+   325,
+   193
+  ]
+ },
+ {
+  "id": "crow--side",
+  "character": "crow",
+  "animal": "crow",
+  "pose": "side",
+  "source": "Playful_Animal_Turnaround_Collection-1.png",
+  "file": "characters/crow/side.webp",
+  "size": [
+   234,
+   178
+  ]
+ },
+ {
+  "id": "crow--back",
+  "character": "crow",
+  "animal": "crow",
+  "pose": "back",
+  "source": "Playful_Animal_Turnaround_Collection-1.png",
+  "file": "characters/crow/back.webp",
+  "size": [
+   347,
+   182
+  ]
+ },
+ {
+  "id": "parrot--front",
+  "character": "parrot",
+  "animal": "parrot",
+  "pose": "front",
+  "source": "Playful_Animal_Turnaround_Collection-1.png",
+  "file": "characters/parrot/front.webp",
+  "size": [
+   133,
+   229
+  ]
+ },
+ {
+  "id": "parrot--side",
+  "character": "parrot",
+  "animal": "parrot",
+  "pose": "side",
+  "source": "Playful_Animal_Turnaround_Collection-1.png",
+  "file": "characters/parrot/side.webp",
+  "size": [
+   275,
+   228
+  ]
+ },
+ {
+  "id": "parrot--back",
+  "character": "parrot",
+  "animal": "parrot",
+  "pose": "back",
+  "source": "Playful_Animal_Turnaround_Collection-1.png",
+  "file": "characters/parrot/back.webp",
+  "size": [
+   113,
+   283
+  ]
+ },
+ {
+  "id": "spotted-blue-dog--front",
+  "character": "spotted-blue-dog",
+  "animal": "dog",
+  "pose": "front",
+  "source": "Playful_Animal_Turnaround_Collection-1.png",
+  "file": "characters/spotted-blue-dog/front.webp",
+  "size": [
+   208,
+   223
+  ]
+ },
+ {
+  "id": "spotted-blue-dog--side",
+  "character": "spotted-blue-dog",
+  "animal": "dog",
+  "pose": "side",
+  "source": "Playful_Animal_Turnaround_Collection-1.png",
+  "file": "characters/spotted-blue-dog/side.webp",
+  "size": [
+   310,
+   203
+  ]
+ },
+ {
+  "id": "spotted-blue-dog--back",
+  "character": "spotted-blue-dog",
+  "animal": "dog",
+  "pose": "back",
+  "source": "Playful_Animal_Turnaround_Collection-1.png",
+  "file": "characters/spotted-blue-dog/back.webp",
+  "size": [
+   187,
+   209
+  ]
+ },
+ {
+  "id": "orange-cat--front",
+  "character": "orange-cat",
+  "animal": "cat",
+  "pose": "front",
+  "source": "Playful_Animal_Turnaround_Collection-1.png",
+  "file": "characters/orange-cat/front.webp",
+  "size": [
+   185,
+   270
+  ]
+ },
+ {
+  "id": "orange-cat--side",
+  "character": "orange-cat",
+  "animal": "cat",
+  "pose": "side",
+  "source": "Playful_Animal_Turnaround_Collection-1.png",
+  "file": "characters/orange-cat/side.webp",
+  "size": [
+   200,
+   277
+  ]
+ },
+ {
+  "id": "orange-cat--back",
+  "character": "orange-cat",
+  "animal": "cat",
+  "pose": "back",
+  "source": "Playful_Animal_Turnaround_Collection-1.png",
+  "file": "characters/orange-cat/back.webp",
+  "size": [
+   150,
+   271
+  ]
+ }
+]

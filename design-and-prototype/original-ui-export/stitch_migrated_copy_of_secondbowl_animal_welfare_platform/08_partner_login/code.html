@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08 — Partner Login · SecondBowl</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#493329',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#38261E',
+        'secondary': '#FFF7ED',
+        'on-secondary': '#493329',
+        'accent': '#F94D00',
+        'on-accent': '#242424',
+        'accent-hover': '#DC4400',
+        'background': '#FFFFFF',
+        'on-background': '#493329',
+        'surface': '#FFF7ED',
+        'on-surface': '#493329',
+        'surface-container': '#F7EFE5',
+        'on-surface-variant': '#493329',
+        'surface-elevated': '#FFFFFF',
+        'text-primary': '#493329',
+        'text-secondary': '#78665B',
+        'text-muted': '#78665B',
+        'border': '#EAE0D5',
+        'border-subtle': '#EAE0D5',
+        'success': '#39845B',
+        'on-success': '#FFFFFF',
+        'warning': '#D99A27',
+        'on-warning': '#493329',
+        'error': '#B93832',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'brand': ['"Montserrat"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-background px-md py-xl flex flex-col justify-between gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Brand Header -->
+    <header class="pt-md flex flex-col items-center text-center gap-sm">
+      <div class="w-14 h-14 rounded-xl overflow-hidden bg-accent flex items-center justify-center shadow-sm" aria-hidden="true">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDA2ej3gDGTwcAJGiTI2EmJo3ETjrOQdporlm9FjqSsKykUN88fyESWxJXuNwptMPVgzEafbGLuaootMjuQi_NziAyhXMTzf9FdYeUzivRgLqh1rnkQfLJVlGgVkBszjcVCE5XfA4jA_3AKWm-J6hhVemho_ZJPo7tlh_iWKyrSvMH4N-NptfcEzgvsroYZPPhe1H7OYcPJ55He0d6Z2QOOlgbT8bkwIQdDF_7fsKDMjTJ7MQ" alt class="w-full h-full object-cover scale-[1.35]">
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <span class="font-brand font-bold text-headline-md tracking-tight"><span class="text-primary">Second</span><span class="text-accent">Bowl</span></span>
+        <p class="font-label text-label-sm text-text-secondary">Partner Portal · Shelters &amp; Kitchens</p>
+      </div>
+    </header>
+
+    <!-- Partner Login Card -->
+    <main class="flex-1 flex flex-col justify-center">
+      <section aria-labelledby="partner-login-heading" class="bg-surface rounded-xl border border-border p-lg flex flex-col gap-md shadow-sm">
+        <div class="flex flex-col gap-xs">
+          <h1 id="partner-login-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">
+            Partner sign in
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+            Manage shelter food receipts or kitchen order fulfilment.
+          </p>
+        </div>
+
+        <!-- Partner Role Switch -->
+        <div role="tablist" aria-label="Partner role" class="grid grid-cols-2 gap-xs p-xs rounded-md bg-surface-container border border-border">
+          <button type="button" role="tab" aria-selected="true" onclick="setPartnerRole(&#39;shelter&#39;, this)" class="partner-tab min-h-10 rounded-sm bg-primary text-on-primary font-label text-label-sm">
+            Animal Shelter
+          </button>
+          <button type="button" role="tab" aria-selected="false" onclick="setPartnerRole(&#39;kitchen&#39;, this)" class="partner-tab min-h-10 rounded-sm text-primary font-label text-label-sm hover:bg-surface">
+            Food Kitchen
+          </button>
+        </div>
+
+        <form onsubmit="handlePartnerLogin(event)" class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="partner-email" id="partner-email-label" class="font-label text-label-sm text-primary">Shelter registered email</label>
+            <input id="partner-email" type="email" required autocomplete="email" placeholder="care@karunapaws.org" class="w-full min-h-12 px-md rounded-md bg-surface-elevated border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <label for="partner-password" class="font-label text-label-sm text-primary">Password</label>
+              <a href="#forgot" onclick="event.preventDefault(); document.getElementById(&#39;partner-note&#39;).classList.remove(&#39;hidden&#39;);" class="font-label text-label-sm text-primary underline underline-offset-4">
+                Forgot password?
+              </a>
+            </div>
+            <div class="relative flex items-center">
+              <input id="partner-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full min-h-12 pl-md pr-12 rounded-md bg-surface-elevated border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <button type="button" onclick="togglePartnerPassword(&#39;partner-password&#39;, this)" aria-label="Show password" class="absolute right-2 w-10 h-10 rounded-sm text-primary flex items-center justify-center hover:bg-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="partner-note" role="status" class="hidden font-body text-body-sm text-primary bg-surface-container rounded-sm px-sm py-xs">
+            Contact support@secondbowl.org or check your registered email to reset partner access.
+          </p>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm min-h-12 px-lg py-sm rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span id="partner-cta-label" data-design-text-token="label-lg">Sign in to shelter portal</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer Links -->
+    <footer class="pb-sm flex flex-col items-center gap-sm text-center">
+      <p class="font-body text-body-sm text-on-surface">
+        New shelter or kitchen?
+        <a href="../09-partner-signup/PartnerSignUp.html" class="font-label text-label-lg text-primary underline underline-offset-4 hover:text-primary-hover">
+          Apply as a partner
+        </a>
+      </p>
+      <a href="../06-login/Login.html" class="font-label text-label-sm text-text-secondary underline underline-offset-4 hover:text-primary">
+        Supporter? Sign in here
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    function setPartnerRole(role, btn) {
+      document.querySelectorAll('.partner-tab').forEach(function (tab) {
+        tab.setAttribute('aria-selected', 'false');
+        tab.className = 'partner-tab min-h-10 rounded-sm text-primary font-label text-label-sm hover:bg-surface';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'partner-tab min-h-10 rounded-sm bg-primary text-on-primary font-label text-label-sm';
+
+      if (role === 'shelter') {
+        document.getElementById('partner-email-label').textContent = 'Shelter registered email';
+        document.getElementById('partner-email').placeholder = 'care@karunapaws.org';
+        document.getElementById('partner-cta-label').textContent = 'Sign in to shelter portal';
+      } else {
+        document.getElementById('partner-email-label').textContent = 'Kitchen registered email';
+        document.getElementById('partner-email').placeholder = 'orders@malabarfreshbowls.in';
+        document.getElementById('partner-cta-label').textContent = 'Sign in to kitchen portal';
+      }
+    }
+
+    function togglePartnerPassword(id, btn) {
+      var input = document.getElementById(id);
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+        btn.setAttribute('aria-label', 'Hide password');
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+        btn.setAttribute('aria-label', 'Show password');
+      }
+    }
+
+    function handlePartnerLogin(e) {
+      e.preventDefault();
+      window.location.href = '../05-order-tracking-impact/OrderTrackingImpact.html';
+    }
+  </script>
+
+
+</body></html>

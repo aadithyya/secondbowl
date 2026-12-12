@@ -1,0 +1,111 @@
+# SecondBowl full stack: database, API, background worker and web frontend.
+# Development: docker compose up --build (after copying .env.example to .env).
+# Production: set DJANGO_ENV=production and use real secrets, S3 and HTTPS URLs.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-paws}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required; do not use the example password in production}
+      POSTGRES_DB: ${POSTGRES_DB:-paws}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-paws} -d ${POSTGRES_DB:-paws}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build: { context: ./api, dockerfile: Dockerfile }
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgres://${POSTGRES_USER:-paws}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@db:5432/${POSTGRES_DB:-paws}}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?DJANGO_SECRET_KEY is required}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-1}
+      DJANGO_ENV: ${DJANGO_ENV:-}
+      MEDIA_ROOT_DIR: /data
+      BACKUP_ROOT_DIR: /backups
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,api}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-http://127.0.0.1:3000,http://localhost:3000}
+      SITE_URL: ${SITE_URL:-http://127.0.0.1:3000}
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+      S3_REGION: ${S3_REGION:-}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      S3_PUBLIC_BASE_URL: ${S3_PUBLIC_BASE_URL:-}
+      PAYMENT_GATEWAY: ${PAYMENT_GATEWAY:-test}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-}
+      NOTIFY_EMAIL: ${NOTIFY_EMAIL:-0}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-}
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+      EMAIL_USE_TLS: ${EMAIL_USE_TLS:-1}
+      DEFAULT_FROM_EMAIL: "${DEFAULT_FROM_EMAIL:-SecondBowl <no-reply@secondbowl.invalid>}"
+    volumes:
+      - public_media:/data/public_media
+      - private_media:/data/private_media
+      - backups:/backups
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import Request, urlopen; req = Request('http://127.0.0.1:8000/api/v1/health/', headers={'X-Forwarded-Proto': 'https'}); urlopen(req, timeout=3).read()"]
+      interval: 20s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+
+  worker:
+    build: { context: ./api, dockerfile: Dockerfile }
+    command: ["python", "manage.py", "run_jobs", "--loop", "--interval", "15"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgres://${POSTGRES_USER:-paws}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@db:5432/${POSTGRES_DB:-paws}}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?DJANGO_SECRET_KEY is required}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-1}
+      DJANGO_ENV: ${DJANGO_ENV:-}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,api}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-http://127.0.0.1:3000,http://localhost:3000}
+      SITE_URL: ${SITE_URL:-http://127.0.0.1:3000}
+      MEDIA_ROOT_DIR: /data
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+      S3_REGION: ${S3_REGION:-}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      S3_PUBLIC_BASE_URL: ${S3_PUBLIC_BASE_URL:-}
+      NOTIFY_EMAIL: ${NOTIFY_EMAIL:-0}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-}
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+      EMAIL_USE_TLS: ${EMAIL_USE_TLS:-1}
+      DEFAULT_FROM_EMAIL: "${DEFAULT_FROM_EMAIL:-SecondBowl <no-reply@secondbowl.invalid>}"
+    volumes:
+      - public_media:/data/public_media
+      - private_media:/data/private_media
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        API_URL: ${API_URL_INTERNAL:-http://api:8000}
+    environment:
+      API_URL: ${API_URL_INTERNAL:-http://api:8000}
+    ports: ["3000:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  pgdata: {}
+  public_media: {}
+  private_media: {}
+  backups: {}

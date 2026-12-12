@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 — Shelter Detail · SecondBowl</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#493329',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#38261E',
+        'secondary': '#FFF7ED',
+        'on-secondary': '#493329',
+        'accent': '#F94D00',
+        'on-accent': '#242424',
+        'accent-hover': '#DC4400',
+        'background': '#FFFFFF',
+        'on-background': '#493329',
+        'surface': '#FFF7ED',
+        'on-surface': '#493329',
+        'surface-container': '#F7EFE5',
+        'on-surface-variant': '#493329',
+        'surface-elevated': '#FFFFFF',
+        'text-primary': '#493329',
+        'text-secondary': '#78665B',
+        'text-muted': '#78665B',
+        'border': '#EAE0D5',
+        'border-subtle': '#EAE0D5',
+        'success': '#39845B',
+        'on-success': '#FFFFFF',
+        'warning': '#D99A27',
+        'on-warning': '#493329',
+        'error': '#B93832',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'brand': ['"Montserrat"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-background flex flex-col pb-[152px] relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-background border-b border-border-subtle px-md py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <a href="shelter-discovery.html" aria-label="Back to Shelter Discovery" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface text-primary border border-border-subtle hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span class="font-headline text-title-lg text-primary">Shelter profile</span>
+      </div>
+
+      <button type="button" onclick="toggleSaveShelter(this)" aria-label="Save Karuna Paws Sanctuary" aria-pressed="false" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface text-primary border border-border-subtle hover:bg-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite_border</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-md pt-md flex flex-col gap-lg">
+
+      <!-- Main Shelter Overview -->
+      <section aria-labelledby="shelter-name" class="flex flex-col gap-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCP4BDp_croZAq19qsG_m1Srge6tzWpBOE72lPgMbY1Msm0zVM3gA5vmRNVLBhnSHLyAXJkwpZnzdLTkrM8Qxb9hpOu4pzUsPpDXq1UHCKy76_M6k5xZF81NTuOhT1o2e2KQFUneFRd5_9NwwDD441x8AMWC_ORNAs0Gd8geugKwpylbzi6bk4_N9J6BfqoATcU1uhlN_sABVd_1up_KmnhERQj4-YeYglBt6gTKSp_A_ZpjTwyxhkUNag-v-A" alt="Karuna Paws Sanctuary sunlit courtyard in Aluva, Ernakulam" class="w-full h-52 object-cover rounded-xl border border-border-subtle">
+
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-start justify-between gap-sm">
+            <h1 id="shelter-name" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary text-balance">
+              Karuna Paws Sanctuary
+            </h1>
+            <span data-component-id="badge-verified" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-sm shrink-0 mt-1">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span>Verified</span>
+            </span>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">location_on</span>
+            <span>Aluva, Ernakulam, Kerala</span>
+          </p>
+
+          <p class="font-body text-body-md text-on-surface text-pretty pt-xs">
+            Community-supported sanctuary providing daily meals, recovery space, and calm long-term care for rescued Indie dogs.
+          </p>
+        </div>
+      </section>
+
+      <!-- About the Shelter -->
+      <section aria-labelledby="about-heading" class="bg-surface rounded-lg border border-border-subtle p-md flex flex-col gap-xs">
+        <h2 id="about-heading" class="font-headline text-title-lg text-primary">About the shelter</h2>
+        <p class="font-body text-body-sm text-on-surface text-pretty">
+          Founded by local volunteers in 2021, Karuna Paws cares for dogs recovering from road injuries, abandoned litters, and elderly street dogs who need steady nutrition and gentle routines.
+        </p>
+      </section>
+
+      <!-- Current Requirements -->
+      <section aria-labelledby="req-heading" class="bg-surface rounded-lg border border-border-subtle p-md flex flex-col gap-sm">
+        <h2 id="req-heading" class="font-headline text-title-lg text-primary">Current requirements</h2>
+        <dl class="divide-y divide-border-subtle">
+          <div class="py-sm flex flex-col gap-0.5">
+            <dt class="font-label text-label-sm text-on-surface-variant">Food requirements</dt>
+            <dd class="font-body text-body-md text-on-surface">Adult dry kibble, fresh rice &amp; chicken meal packs</dd>
+          </div>
+          <div class="py-sm flex flex-col gap-0.5">
+            <dt class="font-label text-label-sm text-on-surface-variant">Animals in care</dt>
+            <dd class="font-body text-body-md text-on-surface tabular-nums">42 rescued dogs (including 8 seniors &amp; 6 puppies)</dd>
+          </div>
+          <div class="py-sm flex flex-col gap-0.5">
+            <dt class="font-label text-label-sm text-on-surface-variant">Dietary notes</dt>
+            <dd class="font-body text-body-md text-on-surface">Low-sodium, grain-gentle meals preferred for senior dogs</dd>
+          </div>
+          <div class="pt-sm flex flex-col gap-0.5">
+            <dt class="font-label text-label-sm text-on-surface-variant">Receiving details</dt>
+            <dd class="font-body text-body-md text-on-surface">Daily kitchen drop-off: 9:00 AM – 6:00 PM at main gate</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Available Food Contributions -->
+      <section aria-labelledby="food-preview-heading" class="flex flex-col gap-sm">
+        <div class="flex items-baseline justify-between gap-sm">
+          <h2 id="food-preview-heading" class="font-headline text-title-lg text-primary">Available food contributions</h2>
+          <a href="food-discovery.html" class="font-label text-label-sm text-primary underline underline-offset-4">
+            Browse all
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-sm">
+          <a href="food-discovery.html" class="bg-surface rounded-lg border border-border p-sm flex items-center gap-md hover:bg-surface-elevated transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4YDEghZduhasvQ7zDcge9kFuoVJFA2MeshgIbKnpAECMiiKa1HCj9xPStD5xvSBdl4rITeoB7LmIgTDU6XelgWpluQFJwg4deJcd6wEFepVICRgPz7Swh8a6q6n-dwjxchSkpy8EBYWbdq95UnpSkLeStbExPPuzcL7drhtxOXtzTjOm1D7QhsJzFgnL_BGJh2puNepeSlrdCDW_PPULGG9reecLSNMHG_TgtuoUTIihjXbcwIKIodz9LmccJyYg" alt="Fresh Rice &amp; Chicken Bowl Pack" class="w-16 h-16 rounded-md object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-primary">Fresh Rice &amp; Chicken Bowl Pack</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Malabar Fresh Bowls · 12 meal packs</p>
+              <p class="font-label text-label-sm text-primary pt-0.5 tabular-nums">₹480 · Eligible</p>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="food-discovery.html" class="bg-surface rounded-lg border border-border p-sm flex items-center gap-md hover:bg-surface-elevated transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3VP_JFUSVJwZnUTTKvIORrlypiPJXAGC42y1hMCdJYQiUX7_sF5Ew-XwLoEXUE2pu-DzT4CURZNl0KNLRt7K6eF3C8rhsqFB5rkaIFENWXL9UavVUgWou-M6AxXy7cOKwY-TZj83IDYNfil6gyqfaryyORvBHMzNo_rr9bJxdIHBZx4tlHQ0s52uBd0MVXVI1Id8Z2nG9d86YdAMhVtdwOgR1yXBXkP8CGcG0giBHY4gEEY8CkXIjJnOx" alt="Wholesome Adult Dry Kibble" class="w-16 h-16 rounded-md object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-primary">Wholesome Adult Dry Kibble</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Cochin Pet Kitchen · 10 kg bag</p>
+              <p class="font-label text-label-sm text-primary pt-0.5 tabular-nums">₹1,200 · Eligible</p>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Main CTA Bar above Bottom Navigation -->
+    <div class="fixed bottom-[60px] left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-background border-t border-border px-md py-sm">
+      <a href="food-discovery.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm min-h-12 px-lg py-sm rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Support this shelter</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container text-primary border-t border-border">
+      <ul class="grid grid-cols-5 items-stretch">
+        <li>
+          <a href="supporter-home.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="shelter-discovery.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary relative">
+            <span class="w-6 h-1 rounded-full bg-accent mb-0.5" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+            <span class="font-label text-label-sm">Discover</span>
+          </a>
+        </li>
+        <li>
+          <a href="food-discovery.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+            <span class="font-label text-label-sm">Food</span>
+          </a>
+        </li>
+        <li>
+          <a href="order-tracking-impact.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+            <span class="font-label text-label-sm">Impact</span>
+          </a>
+        </li>
+        <li>
+          <a href="supporter-home.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    function toggleSaveShelter(btn) {
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (pressed) {
+        icon.textContent = 'favorite_border';
+        icon.style.fontVariationSettings = "'FILL' 0";
+      } else {
+        icon.textContent = 'favorite';
+        icon.style.fontVariationSettings = "'FILL' 1";
+      }
+    }
+  </script>
+
+
+</body></html>

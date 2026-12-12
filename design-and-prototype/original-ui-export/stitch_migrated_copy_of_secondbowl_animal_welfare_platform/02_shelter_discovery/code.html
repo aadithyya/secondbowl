@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 — Shelter Discovery · SecondBowl</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#493329',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#38261E',
+        'secondary': '#FFF7ED',
+        'on-secondary': '#493329',
+        'accent': '#F94D00',
+        'on-accent': '#242424',
+        'accent-hover': '#DC4400',
+        'background': '#FFFFFF',
+        'on-background': '#493329',
+        'surface': '#FFF7ED',
+        'on-surface': '#493329',
+        'surface-container': '#F7EFE5',
+        'on-surface-variant': '#493329',
+        'surface-elevated': '#FFFFFF',
+        'text-primary': '#493329',
+        'text-secondary': '#78665B',
+        'text-muted': '#78665B',
+        'border': '#EAE0D5',
+        'border-subtle': '#EAE0D5',
+        'success': '#39845B',
+        'on-success': '#FFFFFF',
+        'warning': '#D99A27',
+        'on-warning': '#493329',
+        'error': '#B93832',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'brand': ['"Montserrat"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-background flex flex-col pb-[84px] relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Top App Header -->
+    <header class="sticky top-0 z-30 bg-background border-b border-border-subtle px-md py-sm flex items-center justify-between gap-sm">
+      <a href="../01-supporter-home/SupporterHome.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <span class="w-9 h-9 rounded-md overflow-hidden bg-accent flex items-center justify-center shrink-0" aria-hidden="true">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDA2ej3gDGTwcAJGiTI2EmJo3ETjrOQdporlm9FjqSsKykUN88fyESWxJXuNwptMPVgzEafbGLuaootMjuQi_NziAyhXMTzf9FdYeUzivRgLqh1rnkQfLJVlGgVkBszjcVCE5XfA4jA_3AKWm-J6hhVemho_ZJPo7tlh_iWKyrSvMH4N-NptfcEzgvsroYZPPhe1H7OYcPJ55He0d6Z2QOOlgbT8bkwIQdDF_7fsKDMjTJ7MQ" alt class="w-full h-full object-cover scale-[1.35]">
+        </span>
+        <span class="font-brand font-bold text-headline-md tracking-tight"><span class="text-primary">Second</span><span class="text-accent">Bowl</span></span>
+      </a>
+
+      <div class="flex items-center gap-xs">
+        <a href="../05-order-tracking-impact/OrderTrackingImpact.html" aria-label="Order notifications" class="relative inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface text-primary border border-border-subtle hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+        </a>
+        <button type="button" onclick="document.getElementById(&#39;profile-sheet&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Supporter profile" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface text-primary border border-border-subtle hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-md pt-md flex flex-col gap-md">
+
+      <!-- Page Heading -->
+      <section aria-labelledby="discover-heading" class="flex flex-col gap-xs">
+        <h1 id="discover-heading" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-primary">
+          Find a shelter
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Find a place where your support matters.
+        </p>
+      </section>
+
+      <!-- Search Bar -->
+      <form id="shelter-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="event.preventDefault(); filterShelters();" class="flex items-center gap-sm bg-surface border border-border rounded-md px-md min-h-[48px] focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">search</span>
+        <input id="shelter-search-input" type="search" oninput="filterShelters()" aria-label="Search by shelter name, district, or location" placeholder="Search shelter name, district, or town..." class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+      </form>
+
+      <!-- Kerala District Filter Chips -->
+      <section aria-label="Filter by Kerala district" class="flex items-center gap-sm overflow-x-auto pb-xs">
+        <button type="button" data-district="all" onclick="setDistrict(&#39;all&#39;, this)" class="district-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-sm">
+          All districts
+        </button>
+        <button type="button" data-district="ernakulam" onclick="setDistrict(&#39;ernakulam&#39;, this)" class="district-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-surface text-primary border border-border font-label text-label-sm hover:bg-surface-container">
+          Ernakulam
+        </button>
+        <button type="button" data-district="kottayam" onclick="setDistrict(&#39;kottayam&#39;, this)" class="district-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-surface text-primary border border-border font-label text-label-sm hover:bg-surface-container">
+          Kottayam
+        </button>
+        <button type="button" data-district="thrissur" onclick="setDistrict(&#39;thrissur&#39;, this)" class="district-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-surface text-primary border border-border font-label text-label-sm hover:bg-surface-container">
+          Thrissur
+        </button>
+        <button type="button" data-district="thiruvananthapuram" onclick="setDistrict(&#39;thiruvananthapuram&#39;, this)" class="district-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-surface text-primary border border-border font-label text-label-sm hover:bg-surface-container">
+          Thiruvananthapuram
+        </button>
+      </section>
+
+      <!-- Shelter Cards List -->
+      <section aria-label="Verified shelters" id="shelter-list" class="grid grid-cols-1 gap-md">
+
+        <!-- Card 1: Karuna Paws Sanctuary -->
+        <article data-shelter-card data-district="ernakulam" data-search="karuna paws sanctuary aluva ernakulam kibble rice chicken" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-border overflow-hidden shadow-sm flex flex-col">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCP4BDp_croZAq19qsG_m1Srge6tzWpBOE72lPgMbY1Msm0zVM3gA5vmRNVLBhnSHLyAXJkwpZnzdLTkrM8Qxb9hpOu4pzUsPpDXq1UHCKy76_M6k5xZF81NTuOhT1o2e2KQFUneFRd5_9NwwDD441x8AMWC_ORNAs0Gd8geugKwpylbzi6bk4_N9J6BfqoATcU1uhlN_sABVd_1up_KmnhERQj4-YeYglBt6gTKSp_A_ZpjTwyxhkUNag-v-A" alt="Karuna Paws Sanctuary courtyard in Aluva, Ernakulam" class="w-full h-44 object-cover">
+            <button type="button" onclick="toggleSave(this)" aria-label="Save Karuna Paws Sanctuary" aria-pressed="false" class="absolute top-3 right-3 w-10 h-10 rounded-md bg-surface/95 text-primary border border-border flex items-center justify-center hover:bg-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">favorite_border</span>
+            </button>
+          </div>
+          <div class="p-md flex flex-col gap-sm">
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Karuna Paws Sanctuary</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Aluva, Ernakulam</p>
+              </div>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span>Verified</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-on-surface">
+              Needs: Adult dry kibble, fresh rice &amp; chicken meal packs
+            </p>
+            <footer class="pt-xs flex items-center justify-between gap-sm border-t border-border-subtle">
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">42 rescued dogs</span>
+              <a href="../03-shelter-detail/ShelterDetail.html" class="inline-flex items-center justify-center min-h-11 px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                View shelter
+              </a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Card 2: Malabar Tails Rescue -->
+        <article data-shelter-card data-district="thrissur" data-search="malabar tails rescue ollur thrissur puppy wet food kibble" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-border overflow-hidden shadow-sm flex flex-col">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwfXI0pBo6nWIYujhbVMXwtIPOp4KwyRXKhGPzTZDBxrvFOrTFNVX00LLvbKthQ-2AlAelp16vH7M2obwrrqxrXTnq80YTgdzAyUHcEW_pBtmbhDCzcoLZuaCnuLVw3MAXW4oL88CZfNcuvCpPA2tVJenfXBVuYsEZZsWYHUD1ECRz4oCFRSjOJSWbKJNgtMdrlMDT0LfulUW6hnKAzvDivxVSSRBeyGtSkpHRkKT6tt9XELIx2QXm8lqLUL_1" alt="Malabar Tails Rescue dogs in Ollur, Thrissur" class="w-full h-44 object-cover">
+            <button type="button" onclick="toggleSave(this)" aria-label="Save Malabar Tails Rescue" aria-pressed="false" class="absolute top-3 right-3 w-10 h-10 rounded-md bg-surface/95 text-primary border border-border flex items-center justify-center hover:bg-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">favorite_border</span>
+            </button>
+          </div>
+          <div class="p-md flex flex-col gap-sm">
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Malabar Tails Rescue</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ollur, Thrissur</p>
+              </div>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span>Verified</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-on-surface">
+              Needs: Puppy wet food, wholesome dry kibble
+            </p>
+            <footer class="pt-xs flex items-center justify-between gap-sm border-t border-border-subtle">
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">28 rescued dogs</span>
+              <a href="../03-shelter-detail/ShelterDetail.html" class="inline-flex items-center justify-center min-h-11 px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                View shelter
+              </a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Card 3: Kottayam Haven for Animals -->
+        <article data-shelter-card data-district="kottayam" data-search="kottayam haven for animals ettumanoor kottayam senior soft meals kibble" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-border overflow-hidden shadow-sm flex flex-col">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTIDLacXBS1mwZZ2POz6ZirhXEMnvwbTOJ9JBNlN4SjfirCuYdZS3JUfuo5uLfVxpMojuEbKHuKULp8Qb0cB0M9h8DcrlQ8k43fzg6WiZ6EPMUvr61Z9uOErSeTz40UB7Nb5AIG4k7PAujLteWq7koEJvgbEqFCenO-fKbznhT-OJKfjwN8XB_UFDm3kvxSteizXUssf1VjtkfpUFwzIVE4MQRsdYf80Gc46P8gq0QEiyXThluO9_vNmNQEn_orf4" alt="Caretaker with rescued dog at Kottayam Haven for Animals" class="w-full h-44 object-cover">
+            <button type="button" onclick="toggleSave(this)" aria-label="Save Kottayam Haven for Animals" aria-pressed="false" class="absolute top-3 right-3 w-10 h-10 rounded-md bg-surface/95 text-primary border border-border flex items-center justify-center hover:bg-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">favorite_border</span>
+            </button>
+          </div>
+          <div class="p-md flex flex-col gap-sm">
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Kottayam Haven for Animals</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ettumanoor, Kottayam</p>
+              </div>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span>Verified</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-on-surface">
+              Needs: Gentle senior dog mash, adult kibble
+            </p>
+            <footer class="pt-xs flex items-center justify-between gap-sm border-t border-border-subtle">
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">35 rescued dogs</span>
+              <a href="../03-shelter-detail/ShelterDetail.html" class="inline-flex items-center justify-center min-h-11 px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                View shelter
+              </a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Card 4: Trivandrum Care Collective -->
+        <article data-shelter-card data-district="thiruvananthapuram" data-search="trivandrum care collective kowdiar thiruvananthapuram cooked meals kibble" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-lg border border-border overflow-hidden shadow-sm flex flex-col">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDU02h6vbhq2Jo_9SBZI66Onw2REAe5qQxTOGddEnHfzdRr2ro1DCWmD-jAgjtGRPIXCF3f6Z6sUNzXzvE25bD9U55diFBiSOhtdqmBzp_wNr0_JlN4cFOIBUBhGDOY86KyYvtyowCFrxlFT9XtlhdkjDakhhq8U1xFDTdcSqF15SvPFzfjJ8B7ReizKH_K8DT2Mi1DERgV70kXzFa4WsWOvtDlmbQ9SPEtzA8jDDiyNdd0USigFjM8WwNFtrWFY9nK" alt="Shaded shelter veranda at Trivandrum Care Collective" class="w-full h-44 object-cover">
+            <button type="button" onclick="toggleSave(this)" aria-label="Save Trivandrum Care Collective" aria-pressed="false" class="absolute top-3 right-3 w-10 h-10 rounded-md bg-surface/95 text-primary border border-border flex items-center justify-center hover:bg-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">favorite_border</span>
+            </button>
+          </div>
+          <div class="p-md flex flex-col gap-sm">
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Trivandrum Care Collective</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Kowdiar, Thiruvananthapuram</p>
+              </div>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span>Verified</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-on-surface">
+              Needs: Fresh cooked rice &amp; chicken meals, dry kibble
+            </p>
+            <footer class="pt-xs flex items-center justify-between gap-sm border-t border-border-subtle">
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">19 rescued animals</span>
+              <a href="../03-shelter-detail/ShelterDetail.html" class="inline-flex items-center justify-center min-h-11 px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                View shelter
+              </a>
+            </footer>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Empty State -->
+      <div id="shelter-empty-state" class="hidden bg-surface rounded-lg border border-border p-lg text-center flex-col items-center gap-sm">
+        <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">search_off</span>
+        <h2 class="font-headline text-title-lg text-primary">No matching shelters found</h2>
+        <p class="font-body text-body-sm text-on-surface-variant">Try clearing your search or choosing another Kerala district.</p>
+        <button type="button" onclick="resetShelterFilters()" class="mt-xs min-h-11 px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-lg">
+          Show all shelters
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Lightweight Profile Drawer -->
+    <div id="profile-sheet" class="hidden fixed inset-0 z-40 bg-on-background/40 flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+      <div class="w-full max-w-[390px] bg-surface rounded-t-xl border-t border-border p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 id="profile-title" class="font-headline text-headline-md text-primary">Supporter Profile</h2>
+          <button type="button" onclick="document.getElementById(&#39;profile-sheet&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close profile" class="w-9 h-9 rounded-md bg-surface-container text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-md">
+          <div class="w-12 h-12 rounded-full bg-primary text-on-primary font-headline text-title-lg flex items-center justify-center">AN</div>
+          <div>
+            <p class="font-title text-title-md text-primary">Ananya Nair</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Kochi, Kerala · Supporter</p>
+          </div>
+        </div>
+        <a href="../05-order-tracking-impact/OrderTrackingImpact.html" class="w-full inline-flex items-center justify-center min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-lg">
+          View my contributions
+        </a>
+      </div>
+    </div>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container text-primary border-t border-border">
+      <ul class="grid grid-cols-5 items-stretch">
+        <li>
+          <a href="../01-supporter-home/SupporterHome.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../02-shelter-discovery/ShelterDiscovery.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary relative">
+            <span class="w-6 h-1 rounded-full bg-accent mb-0.5" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+            <span class="font-label text-label-sm">Discover</span>
+          </a>
+        </li>
+        <li>
+          <a href="../04-food-discovery/FoodDiscovery.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+            <span class="font-label text-label-sm">Food</span>
+          </a>
+        </li>
+        <li>
+          <a href="../05-order-tracking-impact/OrderTrackingImpact.html" class="flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+            <span class="font-label text-label-sm">Impact</span>
+          </a>
+        </li>
+        <li>
+          <button type="button" onclick="document.getElementById(&#39;profile-sheet&#39;).classList.remove(&#39;hidden&#39;)" class="w-full flex flex-col items-center justify-center gap-0.5 py-sm min-h-[60px] text-primary/85 hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm">Profile</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    var activeDistrict = 'all';
+
+    function setDistrict(district, btn) {
+      activeDistrict = district;
+      document.querySelectorAll('.district-chip').forEach(function (chip) {
+        chip.className = 'district-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-surface text-primary border border-border font-label text-label-sm hover:bg-surface-container';
+      });
+      btn.className = 'district-chip shrink-0 min-h-10 px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-sm';
+      filterShelters();
+    }
+
+    function filterShelters() {
+      var query = (document.getElementById('shelter-search-input').value || '').trim().toLowerCase();
+      var cards = document.querySelectorAll('[data-shelter-card]');
+      var visibleCount = 0;
+
+      cards.forEach(function (card) {
+        var district = card.getAttribute('data-district');
+        var searchText = card.getAttribute('data-search');
+        var matchesDistrict = activeDistrict === 'all' || district === activeDistrict;
+        var matchesQuery = !query || searchText.indexOf(query) !== -1;
+        if (matchesDistrict && matchesQuery) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      var emptyState = document.getElementById('shelter-empty-state');
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+      } else {
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+      }
+    }
+
+    function resetShelterFilters() {
+      document.getElementById('shelter-search-input').value = '';
+      var allBtn = document.querySelector('[data-district="all"]');
+      setDistrict('all', allBtn);
+    }
+
+    function toggleSave(btn) {
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (pressed) {
+        icon.textContent = 'favorite_border';
+        icon.style.fontVariationSettings = "'FILL' 0";
+      } else {
+        icon.textContent = 'favorite';
+        icon.style.fontVariationSettings = "'FILL' 1";
+      }
+    }
+  </script>
+
+
+</body></html>
